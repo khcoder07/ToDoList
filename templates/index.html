@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pytht</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body)
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="todoproject/static/style.css"
+    rel="stylesheet" -->
+    <link rel="stylesheet" href="style.css">
+  />
+
+  <!-- Django static files tag (loads our CSS) -->
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+
+  <!-- ===== BACKGROUND DECORATION ===== -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- ===== MAIN APP CONTAINER ===== -->
+  <main class="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Taskflow</span>
+      </div>
+      <p class="tagline">Get things done.</p>
+    </header>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number" id="stat-done">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number" id="stat-pending">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+    </div>
+
+    <!-- Add task input -->
+    <div class="input-area">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        maxlength="255"
+      />
+      <button id="add-btn" title="Add task">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="pending">Pending</button>
+      <button class="tab" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Task list -->
+    <ul class="task-list" id="task-list">
+      <!-- Tasks are rendered here by JavaScript -->
+    </ul>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <div class="empty-icon">◎</div>
+      <p>No tasks here. Add one above!</p>
+    </div>
+
+  </main>
+
+  <!-- ===== EDIT MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h2 class="modal-title">Edit Task</h2>
+      <input type="text" id="edit-input" placeholder="Task title..." maxlength="255" />
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-cancel">Cancel</button>
+        <button class="btn-save" id="modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load our JavaScript -->
+  <script src="{% static 'js/app.js' %}"></script>
+
+</body>
+</html>
